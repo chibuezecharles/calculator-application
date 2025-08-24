@@ -22,7 +22,7 @@ class BasicCalculatorScreen extends StatelessWidget {
             child: Text(
               text,
               style: TextStyle(
-                fontSize: 24,
+                fontSize: 28,
                 fontWeight: FontWeight.bold,
                 color: color,
               ),
@@ -34,7 +34,7 @@ class BasicCalculatorScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Basic calculator"),
+        title: const Text("Basic Calculator"),
         backgroundColor: Colors.orange,
       ),
       body: Column(
@@ -52,65 +52,66 @@ class BasicCalculatorScreen extends StatelessWidget {
                     const SizedBox(height: 10),
                     Text(controller.result.value,
                         style: const TextStyle(
-                            fontSize: 32,
+                            fontSize: 36,
                             fontWeight: FontWeight.bold,
                             color: Colors.black)),
                   ],
                 ),
               )),
 
-          // Buttons
+          // Buttons (now full screen)
           Expanded(
             child: Column(
               children: [
-                // Row 1: C and =
-                Row(
-                  children: [
-                    Expanded(child: buildButton("C", Colors.orange)),
-                    Expanded(child: buildButton("=", Colors.orange)),
-                    Expanded(child: Container()),
-                    Expanded(child: Container()),
-                  ],
+                Expanded(
+                  child: Row(
+                    children: [
+                      Expanded(child: buildButton("C", Colors.orange)),
+                      Expanded(child: buildButton("=", Colors.orange)),
+                      Expanded(child: Container()),
+                      Expanded(child: Container()),
+                    ],
+                  ),
                 ),
-
-                // Row 2
-                Row(
-                  children: [
-                    Expanded(child: buildButton("1", Colors.black87)),
-                    Expanded(child: buildButton("2", Colors.black87)),
-                    Expanded(child: buildButton("3", Colors.black87)),
-                    Expanded(child: buildButton("+", Colors.orange)),
-                  ],
+                Expanded(
+                  child: Row(
+                    children: [
+                      Expanded(child: buildButton("1", Colors.black87)),
+                      Expanded(child: buildButton("2", Colors.black87)),
+                      Expanded(child: buildButton("3", Colors.black87)),
+                      Expanded(child: buildButton("+", Colors.orange)),
+                    ],
+                  ),
                 ),
-
-                // Row 3
-                Row(
-                  children: [
-                    Expanded(child: buildButton("4", Colors.black87)),
-                    Expanded(child: buildButton("5", Colors.black87)),
-                    Expanded(child: buildButton("6", Colors.black87)),
-                    Expanded(child: buildButton("-", Colors.orange)),
-                  ],
+                Expanded(
+                  child: Row(
+                    children: [
+                      Expanded(child: buildButton("4", Colors.black87)),
+                      Expanded(child: buildButton("5", Colors.black87)),
+                      Expanded(child: buildButton("6", Colors.black87)),
+                      Expanded(child: buildButton("-", Colors.orange)),
+                    ],
+                  ),
                 ),
-
-                // Row 4
-                Row(
-                  children: [
-                    Expanded(child: buildButton("7", Colors.black87)),
-                    Expanded(child: buildButton("8", Colors.black87)),
-                    Expanded(child: buildButton("9", Colors.black87)),
-                    Expanded(child: buildButton("x", Colors.orange)),
-                  ],
+                Expanded(
+                  child: Row(
+                    children: [
+                      Expanded(child: buildButton("7", Colors.black87)),
+                      Expanded(child: buildButton("8", Colors.black87)),
+                      Expanded(child: buildButton("9", Colors.black87)),
+                      Expanded(child: buildButton("x", Colors.orange)),
+                    ],
+                  ),
                 ),
-
-                // Row 5
-                Row(
-                  children: [
-                    Expanded(child: buildButton(".", Colors.black87)),
-                    Expanded(child: buildButton("0", Colors.black87)),
-                    Expanded(child: buildButton("⌫", Colors.orange)),
-                    Expanded(child: buildButton("÷", Colors.orange)),
-                  ],
+                Expanded(
+                  child: Row(
+                    children: [
+                      Expanded(child: buildButton(".", Colors.black87)),
+                      Expanded(child: buildButton("0", Colors.black87)),
+                      Expanded(child: buildButton("⌫", Colors.orange)),
+                      Expanded(child: buildButton("÷", Colors.orange)),
+                    ],
+                  ),
                 ),
               ],
             ),
