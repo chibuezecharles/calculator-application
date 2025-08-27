@@ -26,16 +26,15 @@ class AdvanceEmiCalculatorScreen extends StatelessWidget {
         ),
         centerTitle: true,
         leading: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: CircleAvatar(
-          backgroundColor: Colors.blue.shade100, // circular bg color
-          child: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.blue),
-            onPressed: () => Get.back(),
+          padding: const EdgeInsets.all(8.0),
+          child: CircleAvatar(
+            backgroundColor: Colors.blue.shade100,
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back, color: Colors.blue),
+              onPressed: () => Get.back(),
+            ),
           ),
         ),
-      ),
-
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -47,7 +46,7 @@ class AdvanceEmiCalculatorScreen extends StatelessWidget {
             const SizedBox(height: 6),
             TextField(
               controller: controller.loanController,
-              keyboardType: TextInputType.number,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: fieldDecoration("₹10000"),
             ),
             const SizedBox(height: 16),
@@ -58,7 +57,7 @@ class AdvanceEmiCalculatorScreen extends StatelessWidget {
             const SizedBox(height: 6),
             TextField(
               controller: controller.interestController,
-              keyboardType: TextInputType.number,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: fieldDecoration("6.2%"),
             ),
             const SizedBox(height: 16),
@@ -67,8 +66,7 @@ class AdvanceEmiCalculatorScreen extends StatelessWidget {
             Row(
               children: [
                 const Text("Time Duration",
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                 const SizedBox(width: 20),
                 Obx(() => Row(
                       children: [
@@ -93,7 +91,7 @@ class AdvanceEmiCalculatorScreen extends StatelessWidget {
             ),
             TextField(
               controller: controller.durationController,
-              keyboardType: TextInputType.number,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: fieldDecoration("4"),
             ),
             const SizedBox(height: 16),
@@ -104,10 +102,15 @@ class AdvanceEmiCalculatorScreen extends StatelessWidget {
             const SizedBox(height: 6),
             TextField(
               controller: controller.feesController,
-              keyboardType: TextInputType.number,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: fieldDecoration("1%"),
             ),
-            const SizedBox(height: 50),
+            const SizedBox(height: 24),
+            // const Text(
+            //   "Tap Calculate to see EMI in a snackbar",
+            //   style: TextStyle(fontSize: 12, color: Colors.grey),
+            // ),
+            const SizedBox(height: 24),
 
             // Calculate Button
             ElevatedButton(
@@ -128,25 +131,6 @@ class AdvanceEmiCalculatorScreen extends StatelessWidget {
               ),
             ),
 
-            // Result Card
-            Obx(() => controller.result.value.isNotEmpty
-                ? Padding(
-                    padding: const EdgeInsets.only(top: 20),
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12)),
-                      elevation: 4,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Text(
-                          controller.result.value,
-                          style: const TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ),
-                  )
-                : const SizedBox.shrink()),
           ],
         ),
       ),

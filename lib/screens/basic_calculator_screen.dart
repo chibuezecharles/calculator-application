@@ -39,27 +39,27 @@ class BasicCalculatorScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          // Display area
+          // Display area (only the input now)
           Obx(() => Container(
                 alignment: Alignment.centerRight,
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(controller.input.value,
-                        style: const TextStyle(
-                            fontSize: 22, color: Colors.black87)),
-                    const SizedBox(height: 10),
-                    Text(controller.result.value,
-                        style: const TextStyle(
-                            fontSize: 36,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black)),
+                    Text(
+                      controller.input.value,
+                      style: const TextStyle(fontSize: 28, color: Colors.black87),
+                    ),
+                    const SizedBox(height: 6),
+                    // const Text(
+                    //   "Tap '=' to see result in a snackbar",
+                    //   style: TextStyle(fontSize: 12, color: Colors.grey),
+                    // ),
                   ],
                 ),
               )),
 
-          // Buttons (now full screen)
+          // Buttons (full screen)
           Expanded(
             child: Column(
               children: [
@@ -68,8 +68,8 @@ class BasicCalculatorScreen extends StatelessWidget {
                     children: [
                       Expanded(child: buildButton("C", Colors.orange)),
                       Expanded(child: buildButton("=", Colors.orange)),
-                      Expanded(child: Container()),
-                      Expanded(child: Container()),
+                      const Expanded(child: SizedBox()),
+                      const Expanded(child: SizedBox()),
                     ],
                   ),
                 ),

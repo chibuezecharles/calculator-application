@@ -1,14 +1,13 @@
 import 'package:get/get.dart';
 import 'package:math_expressions/math_expressions.dart';
+import 'package:flutter/material.dart';
 
 class BasicCalculatorController extends GetxController {
   var input = ''.obs;
-  var result = '0'.obs;
 
   void onButtonClick(String value) {
     if (value == "C") {
       input.value = "";
-      result.value = "0";
     } else if (value == "⌫") {
       if (input.isNotEmpty) {
         input.value = input.value.substring(0, input.value.length - 1);
@@ -20,9 +19,24 @@ class BasicCalculatorController extends GetxController {
         Expression expression = p.parse(exp);
         ContextModel cm = ContextModel();
         double eval = expression.evaluate(EvaluationType.REAL, cm);
-        result.value = eval.toString();
+
+        // Show result in Snackbar
+        Get.snackbar(
+          "Result",
+          eval.toString(),
+          snackPosition: SnackPosition.TOP,
+          backgroundColor: Colors.blue.shade100,
+          colorText: Colors.black,
+          margin: const EdgeInsets.all(12),
+        );
       } catch (e) {
-        result.value = "Error";
+        Get.snackbar(
+          "Error",
+          "Invalid expression",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.red.shade300,
+          colorText: Colors.white,
+        );
       }
     } else {
       input.value += value;

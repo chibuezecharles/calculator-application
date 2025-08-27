@@ -3,17 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AdvanceEmiController extends GetxController {
-  // Text controllers
   final loanController = TextEditingController();
   final interestController = TextEditingController();
   final durationController = TextEditingController();
   final feesController = TextEditingController();
 
-  // Duration type (Years / Months)
   var durationType = "Years".obs;
-
-  // Result observable
-  var result = "".obs;
 
   void calculateEMI(BuildContext context) {
     final loan = double.tryParse(loanController.text) ?? 0.0;
@@ -22,23 +17,33 @@ class AdvanceEmiController extends GetxController {
     final fees = double.tryParse(feesController.text) ?? 0.0;
 
     if (loan <= 0 || interest <= 0 || duration <= 0) {
-      Get.snackbar("Error", "Please enter valid input values",
-          backgroundColor: Colors.redAccent,
-          colorText: Colors.white,
-          snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar(
+        "Error",
+        "Please enter valid input values",
+        backgroundColor: Colors.red.shade300,
+        colorText: Colors.white,
+        snackPosition: SnackPosition.BOTTOM,
+        margin: const EdgeInsets.all(12),
+      );
       return;
     }
 
-    // EMI Formula
     double monthlyInterest = interest / 12 / 100;
     double months = durationType.value == "Years" ? duration * 12 : duration;
     double emi = (loan * monthlyInterest * pow(1 + monthlyInterest, months)) /
         (pow(1 + monthlyInterest, months) - 1);
 
-    // Add fees as percentage
     emi += (emi * fees / 100);
 
-    result.value = "Your EMI is: ₹${emi.toStringAsFixed(2)}";
+    // Show result in Snackbar
+    Get.snackbar(
+      "EMI Calculation",
+      "Your EMI is: ₹${emi.toStringAsFixed(2)}",
+      snackPosition: SnackPosition.TOP,
+      backgroundColor: Colors.green.shade100,
+      colorText: Colors.black,
+      margin: const EdgeInsets.all(12),
+    );
   }
 
   @override
